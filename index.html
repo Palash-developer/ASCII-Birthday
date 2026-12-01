@@ -1,0 +1,1045 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Birthday Portrait</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .glow {
+            position: absolute;
+            width: 70vw;
+            height: 70vw;
+            max-width: 1000px;
+            max-height: 1000px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(255, 255, 255, 0.06),
+                    rgba(255, 255, 255, 0.01),
+                    transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* =========================================
+   BIRTHDAY TEXT
+========================================= */
+
+        .side-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+
+            color: rgba(255, 255, 255, 0.8);
+            font-family: 'Space Mono', monospace;
+            font-weight: 400;
+
+            font-size: clamp(24px, 4.5vw, 75px);
+            letter-spacing: 6px;
+            white-space: nowrap;
+
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 0.12),
+                0 0 30px rgba(255, 255, 255, 0.08);
+
+            opacity: 0.75;
+
+            animation: sideTextFloat 5s ease-in-out infinite;
+        }
+
+        .side-text.left {
+            left: 6%;
+        }
+
+        .side-text.right {
+            right: 6%;
+        }
+
+        @keyframes sideTextFloat {
+
+            0%,
+            100% {
+                transform: translateY(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateY(-50%) translateY(-12px);
+            }
+        }
+
+        /* =========================================
+   CANVAS
+========================================= */
+
+        #canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+        }
+
+        /* =========================================
+   EFFECTS
+========================================= */
+
+        .vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+
+            background: radial-gradient(ellipse at center,
+                    transparent 55%,
+                    rgba(0, 0, 0, 0.35) 78%,
+                    rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        .scanlines {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            opacity: 0.07;
+
+            background: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.06) 3px,
+                    transparent 4px);
+        }
+
+        /* =========================================
+   FLOATING HEARTS
+========================================= */
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            z-index: 3;
+
+            color: rgba(255, 255, 255, 0.18);
+
+            animation: floatHeart linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.5;
+            }
+
+            85% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-110vh) translateX(40px);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+   REPLAY
+========================================= */
+
+        .controls {
+            position: absolute;
+            z-index: 10;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            padding: 10px 16px;
+
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #fff;
+
+            box-shadow:
+                0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* =========================================
+   MOBILE
+========================================= */
+
+        @media (max-width: 600px) {
+
+            .side-text {
+                top: auto;
+                transform: none;
+
+                font-size: clamp(20px, 6vw, 32px);
+                letter-spacing: 2px;
+
+                width: 100%;
+                text-align: center;
+
+                left: 0 !important;
+                right: 0 !important;
+
+                animation: mobileTextFloat 4s ease-in-out infinite;
+            }
+
+            .side-text.left {
+                top: 25px;
+            }
+
+            .side-text.right {
+                top: 65px;
+            }
+
+            @keyframes mobileTextFloat {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-4px);
+                }
+            }
+
+            .controls {
+                bottom: 12px;
+                right: 12px;
+            }
+
+            button {
+                font-size: 9px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="scene">
+
+        <div class="glow"></div>
+
+        <div class="side-text left">Happy</div>
+        <div class="side-text right">Birthday</div>
+
+        <canvas id="canvas"></canvas>
+
+        <div class="vignette"></div>
+        <div class="scanlines"></div>
+
+        <div class="controls">
+            <button onclick="replay()">REPLAY</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* =========================================
+           CONFIGURATION
+        ========================================= */
+
+        const CONFIG = {
+
+            imagePath: "./assets/portrait.jpg",
+
+            characterSet:
+                " .'`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
+
+            columns: 180,
+
+            fontSize: 7,
+
+            decodeDuration: 2400,
+
+            mouseRadius: 190,
+            mouseStrength: 24,
+
+            springStrength: 0.045,
+            damping: 0.86,
+
+            idleWaveStrength: 0.45,
+            idleWaveSpeed: 0.00055,
+
+            contrast: 1.25,
+            brightness: 1.02,
+            gamma: 0.85,
+
+            minimumAlpha: 0.30
+        };
+
+
+        /* =========================================
+           CANVAS SETUP
+        ========================================= */
+
+        const canvas = document.getElementById("canvas");
+
+        const ctx = canvas.getContext("2d", {
+            alpha: true
+        });
+
+        const image = new Image();
+
+        let asciiGrid = [];
+
+        let animationFrame;
+
+        let animationStart = 0;
+
+        let imageLoaded = false;
+
+        let isRevealing = false;
+
+        let lastFrameTime = 0;
+
+
+        /* =========================================
+           MOUSE STATE
+        ========================================= */
+
+        let mouse = {
+
+            x: -1000,
+            y: -1000,
+
+            targetX: -1000,
+            targetY: -1000,
+
+            velocityX: 0,
+            velocityY: 0
+        };
+
+        let mouseActive = false;
+
+
+        /* =========================================
+           RESIZE
+        ========================================= */
+
+        function resizeCanvas() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            if (imageLoaded) {
+                generateAscii();
+                replay();
+            }
+        }
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
+
+
+        /* =========================================
+           LOAD IMAGE
+        ========================================= */
+
+        image.onload = () => {
+
+            imageLoaded = true;
+
+            generateAscii();
+
+            replay();
+        };
+
+        image.onerror = () => {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            ctx.fillStyle = "#fff";
+            ctx.font = "14px monospace";
+            ctx.textAlign = "center";
+
+            ctx.fillText(
+                "Image not found: assets/portrait.jpg",
+                canvas.width / 2,
+                canvas.height / 2
+            );
+        };
+
+        image.src = CONFIG.imagePath;
+
+
+        /* =========================================
+           ASCII GENERATION
+        ========================================= */
+
+        function generateAscii() {
+
+            if (!imageLoaded) return;
+
+            const cols = CONFIG.columns;
+
+            const aspectRatio =
+                image.width / image.height;
+
+            const rows = Math.max(
+                1,
+                Math.floor(
+                    cols * 0.60 / aspectRatio
+                )
+            );
+
+            const tempCanvas =
+                document.createElement("canvas");
+
+            tempCanvas.width = cols;
+            tempCanvas.height = rows;
+
+            const tempCtx =
+                tempCanvas.getContext("2d", {
+                    willReadFrequently: true
+                });
+
+            tempCtx.imageSmoothingEnabled = true;
+            tempCtx.imageSmoothingQuality = "high";
+
+            tempCtx.drawImage(
+                image,
+                0,
+                0,
+                cols,
+                rows
+            );
+
+            const imageData =
+                tempCtx.getImageData(
+                    0,
+                    0,
+                    cols,
+                    rows
+                );
+
+            asciiGrid = [];
+
+            const characterSet =
+                CONFIG.characterSet;
+
+            const characterCount =
+                characterSet.length;
+
+            for (let y = 0; y < rows; y++) {
+
+                const row = [];
+
+                for (let x = 0; x < cols; x++) {
+
+                    const index =
+                        (y * cols + x) * 4;
+
+                    const r =
+                        imageData.data[index];
+
+                    const g =
+                        imageData.data[index + 1];
+
+                    const b =
+                        imageData.data[index + 2];
+
+                    let brightness =
+                        (
+                            r * 0.2126 +
+                            g * 0.7152 +
+                            b * 0.0722
+                        ) / 255;
+
+                    brightness =
+                        (brightness - 0.5) *
+                        CONFIG.contrast + 0.5;
+
+                    brightness *=
+                        CONFIG.brightness;
+
+                    brightness = Math.max(
+                        0,
+                        Math.min(1, brightness)
+                    );
+
+                    brightness = Math.pow(
+                        brightness,
+                        CONFIG.gamma
+                    );
+
+                    const charIndex =
+                        Math.floor(
+                            brightness *
+                            (characterCount - 1)
+                        );
+
+                    row.push({
+
+                        char: characterSet[charIndex],
+
+                        brightness,
+
+                        reveal: Math.random(),
+
+                        offsetX: 0,
+                        offsetY: 0,
+
+                        velocityX: 0,
+                        velocityY: 0
+
+                    });
+                }
+
+                asciiGrid.push(row);
+            }
+        }
+
+
+        /* =========================================
+           RESPONSIVE LAYOUT
+        ========================================= */
+
+        function getLayout() {
+
+            const cols = CONFIG.columns;
+
+            const rows = asciiGrid.length;
+
+            const fontSize = CONFIG.fontSize;
+
+            const cellWidth = fontSize * 0.6;
+
+            const cellHeight = fontSize;
+
+            const totalWidth =
+                cols * cellWidth;
+
+            const totalHeight =
+                rows * cellHeight;
+
+            const isMobile =
+                window.innerWidth <= 600;
+
+            /*
+                On mobile, reserve space for
+                Happy Birthday at the top.
+            */
+
+            const topSpace =
+                isMobile ? 115 : 0;
+
+            const bottomSpace =
+                isMobile ? 35 : 0;
+
+            const availableHeight =
+                canvas.height -
+                topSpace -
+                bottomSpace;
+
+            const scale = Math.min(
+                1,
+                canvas.width / totalWidth,
+                availableHeight / totalHeight
+            );
+
+            const finalCellWidth =
+                cellWidth * scale;
+
+            const finalCellHeight =
+                cellHeight * scale;
+
+            const finalFontSize =
+                fontSize * scale;
+
+            const width =
+                cols * finalCellWidth;
+
+            const height =
+                rows * finalCellHeight;
+
+            return {
+
+                cols,
+                rows,
+
+                finalCellWidth,
+                finalCellHeight,
+
+                finalFontSize,
+
+                offsetX:
+                    (canvas.width - width) / 2,
+
+                offsetY:
+                    topSpace +
+                    (availableHeight - height) / 2
+
+            };
+        }
+
+
+        /* =========================================
+           MOUSE
+        ========================================= */
+
+        canvas.addEventListener(
+            "mousemove",
+            event => {
+
+                const rect =
+                    canvas.getBoundingClientRect();
+
+                mouse.targetX =
+                    event.clientX - rect.left;
+
+                mouse.targetY =
+                    event.clientY - rect.top;
+
+                mouseActive = true;
+            }
+        );
+
+        canvas.addEventListener(
+            "mouseleave",
+            () => {
+
+                mouse.targetX = -1000;
+                mouse.targetY = -1000;
+
+                mouseActive = false;
+            }
+        );
+
+
+        /* =========================================
+           ANIMATION
+        ========================================= */
+
+        function render(time = performance.now()) {
+
+            animationFrame =
+                requestAnimationFrame(render);
+
+            if (
+                !imageLoaded ||
+                asciiGrid.length === 0
+            ) {
+                return;
+            }
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const layout = getLayout();
+
+            const {
+                cols,
+                rows,
+
+                finalCellWidth,
+                finalCellHeight,
+
+                finalFontSize,
+
+                offsetX,
+                offsetY
+
+            } = layout;
+
+            const elapsed =
+                time - animationStart;
+
+            const revealProgress = Math.min(
+                elapsed / CONFIG.decodeDuration,
+                1
+            );
+
+            const deltaTime = lastFrameTime
+                ? Math.min(
+                    (time - lastFrameTime) / 16.667,
+                    2.5
+                )
+                : 1;
+
+            lastFrameTime = time;
+
+
+            /* Smooth cursor interpolation */
+
+            const mouseSmoothness = 0.12;
+
+            mouse.x +=
+                (mouse.targetX - mouse.x) *
+                mouseSmoothness;
+
+            mouse.y +=
+                (mouse.targetY - mouse.y) *
+                mouseSmoothness;
+
+
+            /* Cursor velocity */
+
+            mouse.velocityX =
+                mouse.targetX - mouse.x;
+
+            mouse.velocityY =
+                mouse.targetY - mouse.y;
+
+
+            ctx.font =
+                `${finalFontSize}px "Space Mono", monospace`;
+
+            ctx.textBaseline = "top";
+            ctx.textAlign = "left";
+
+
+            for (let y = 0; y < rows; y++) {
+
+                for (let x = 0; x < cols; x++) {
+
+                    const cell =
+                        asciiGrid[y][x];
+
+                    if (
+                        isRevealing &&
+                        cell.reveal > revealProgress
+                    ) {
+                        continue;
+                    }
+
+                    const baseX =
+                        offsetX +
+                        x * finalCellWidth;
+
+                    const baseY =
+                        offsetY +
+                        y * finalCellHeight;
+
+
+                    /* Idle wave */
+
+                    const wave1 =
+                        Math.sin(
+                            time * CONFIG.idleWaveSpeed +
+                            x * 0.035 +
+                            y * 0.018
+                        ) * CONFIG.idleWaveStrength;
+
+                    const wave2 =
+                        Math.sin(
+                            time *
+                            CONFIG.idleWaveSpeed * 1.4 +
+                            y * 0.025
+                        ) * CONFIG.idleWaveStrength * 0.35;
+
+                    const wave3 =
+                        Math.cos(
+                            time *
+                            CONFIG.idleWaveSpeed * 0.8 +
+                            x * 0.018
+                        ) * CONFIG.idleWaveStrength * 0.2;
+
+                    const waveX =
+                        wave1 + wave2;
+
+                    const waveY =
+                        wave3;
+
+
+                    /* Cursor field */
+
+                    let targetOffsetX = 0;
+                    let targetOffsetY = 0;
+
+                    if (mouseActive) {
+
+                        const dx =
+                            baseX - mouse.x;
+
+                        const dy =
+                            baseY - mouse.y;
+
+                        const distance =
+                            Math.sqrt(
+                                dx * dx + dy * dy
+                            );
+
+                        if (
+                            distance < CONFIG.mouseRadius &&
+                            distance > 0.001
+                        ) {
+
+                            const normalized =
+                                distance /
+                                CONFIG.mouseRadius;
+
+                            const falloff =
+                                Math.pow(
+                                    1 - normalized,
+                                    3
+                                );
+
+                            const force =
+                                falloff *
+                                CONFIG.mouseStrength;
+
+                            const directionX =
+                                dx / distance;
+
+                            const directionY =
+                                dy / distance;
+
+                            const swirlStrength = 0.28;
+
+                            const tangentX =
+                                -directionY;
+
+                            const tangentY =
+                                directionX;
+
+                            targetOffsetX =
+                                directionX * force +
+                                tangentX *
+                                force *
+                                swirlStrength;
+
+                            targetOffsetY =
+                                directionY * force +
+                                tangentY *
+                                force *
+                                swirlStrength;
+                        }
+                    }
+
+
+                    /* Spring physics */
+
+                    cell.velocityX +=
+                        (
+                            targetOffsetX -
+                            cell.offsetX
+                        ) *
+                        CONFIG.springStrength *
+                        deltaTime;
+
+                    cell.velocityY +=
+                        (
+                            targetOffsetY -
+                            cell.offsetY
+                        ) *
+                        CONFIG.springStrength *
+                        deltaTime;
+
+                    const damping =
+                        Math.pow(
+                            CONFIG.damping,
+                            deltaTime
+                        );
+
+                    cell.velocityX *= damping;
+                    cell.velocityY *= damping;
+
+                    cell.offsetX +=
+                        cell.velocityX *
+                        deltaTime;
+
+                    cell.offsetY +=
+                        cell.velocityY *
+                        deltaTime;
+
+
+                    /* Final position */
+
+                    const px =
+                        baseX +
+                        waveX +
+                        cell.offsetX;
+
+                    const py =
+                        baseY +
+                        waveY +
+                        cell.offsetY;
+
+
+                    /* Character color */
+
+                    const brightness =
+                        cell.brightness;
+
+                    const white = Math.floor(
+                        170 + brightness * 85
+                    );
+
+                    const alpha =
+                        CONFIG.minimumAlpha +
+                        brightness *
+                        (1 - CONFIG.minimumAlpha);
+
+                    ctx.fillStyle =
+                        `rgba(${white},${white},${white},${alpha})`;
+
+                    ctx.fillText(
+                        cell.char,
+                        px,
+                        py
+                    );
+                }
+            }
+
+            if (revealProgress >= 1) {
+                isRevealing = false;
+            }
+        }
+
+
+        /* =========================================
+           REPLAY
+        ========================================= */
+
+        function replay() {
+
+            if (!imageLoaded) return;
+
+            animationStart =
+                performance.now();
+
+            lastFrameTime = 0;
+
+            isRevealing = true;
+
+            for (const row of asciiGrid) {
+
+                for (const cell of row) {
+
+                    cell.offsetX = 0;
+                    cell.offsetY = 0;
+
+                    cell.velocityX = 0;
+                    cell.velocityY = 0;
+                }
+            }
+
+            cancelAnimationFrame(
+                animationFrame
+            );
+
+            animationFrame =
+                requestAnimationFrame(render);
+        }
+
+
+        /* =========================================
+           FLOATING HEARTS
+        ========================================= */
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className =
+                "floating-heart";
+
+            heart.innerHTML =
+                Math.random() > 0.5
+                    ? "♥"
+                    : "♡";
+
+            heart.style.left =
+                Math.random() * 100 + "%";
+
+            heart.style.fontSize =
+                (12 + Math.random() * 20) + "px";
+
+            heart.style.animationDuration =
+                (10 + Math.random() * 10) + "s";
+
+            document
+                .getElementById("scene")
+                .appendChild(heart);
+
+            setTimeout(
+                () => heart.remove(),
+                20000
+            );
+        }
+
+        setInterval(
+            createHeart,
+            1800
+        );
+
+
+        /* =========================================
+           INITIALIZATION
+        ========================================= */
+
+        resizeCanvas();
+
+    </script>
+
+</body>
+
+</html>
+```
